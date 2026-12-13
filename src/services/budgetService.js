@@ -128,4 +128,34 @@ export const budgetService = {
 
     if (error) throw error
   },
+
+  triggerBudgetAlertCheck,
+}
+
+export async function triggerBudgetAlertCheck(month) {
+  const monthKey =
+    typeof month === 'string' && month.trim()
+      ? month.trim().slice(0, 7)
+      : new Date().toISOString().slice(0, 7)
+
+  const { data, error } = await supabase.functions.invoke('budget-alerts', {
+    body: { month: monthKey },
+  })
+
+  if (error) {
+    let details = error.message || 'Budget alert check failed.'
+    if (error.context && typeof error.context.json === 'function') {
+      const errorBody = await error.context.json().catch(() => null)
+      if (errorBody?.error) {
+        details = errorBody.error
+      }
+    }
+    throw new Error(details)
+  }
+
+  if (data?.error) {
+    throw new Error(data.error)
+  }
+
+  return data
 }

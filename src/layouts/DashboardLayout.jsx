@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Outlet } from 'react-router-dom'
+import FinanceAssistant from '../components/FinanceAssistant'
 import Sidebar from '../components/Sidebar'
 import TopNavbar from '../components/TopNavbar'
 import TransactionModal from '../components/TransactionModal'
@@ -20,6 +21,7 @@ export default function DashboardLayout() {
       </div>
 
       <TransactionModal />
+      <FinanceAssistant />
     </div>
   )
 }

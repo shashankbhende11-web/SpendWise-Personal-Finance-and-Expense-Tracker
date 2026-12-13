@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "ingest:knowledge": "node scripts/ingest-knowledge-base.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
@@ -20,11 +21,14 @@
     "recharts": "^3.11.3"
   },
   "devDependencies": {
+    "@google/genai": "^3.7.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "dotenv": "^18.0.10",
     "oxlint": "^1.94.0",
+    "supabase": "^3.5.0",
     "tailwindcss": "^4.3.5",
     "vite": "^8.4.0"
   }

@@ -71,6 +71,7 @@ export async function exportFinancialReportPdf({
   periodLabel,
   userName,
   chartContainer,
+  hasChartData = true,
 }) {
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' })
   const pageWidth = doc.internal.pageSize.getWidth()
@@ -157,8 +158,8 @@ export async function exportFinancialReportPdf({
   )
   cursorY += 8
 
-  // Income vs Expenses Chart
-  const chartImage = await captureSvgAsPng(chartContainer)
+  // Income vs Expenses Chart (skip when there is no chart data)
+  const chartImage = hasChartData ? await captureSvgAsPng(chartContainer) : null
   if (chartImage) {
     doc.setFont('helvetica', 'bold')
     doc.setFontSize(11.5)
@@ -202,13 +203,16 @@ export async function exportFinancialReportPdf({
     startY: cursorY,
     head: [['Category', 'Share of Spend', 'Total Amount']],
     body: categoryRows,
+    tableWidth: contentWidth,
     margin: { left: marginX, right: marginX, top: 20, bottom: 18 },
     rowPageBreak: 'avoid',
     styles: {
       font: 'helvetica',
       fontSize: 9,
-      cellPadding: 3,
+      cellPadding: { top: 3, right: 4, bottom: 3, left: 4 },
       textColor: [30, 41, 59],
+      valign: 'middle',
+      overflow: 'ellipsize',
     },
     headStyles: {
       fillColor: [79, 70, 229],
@@ -219,8 +223,20 @@ export async function exportFinancialReportPdf({
       fillColor: [248, 250, 252],
     },
     columnStyles: {
-      1: { halign: 'right' },
-      2: { halign: 'right', fontStyle: 'bold' },
+      0: { cellWidth: contentWidth * 0.5, halign: 'left' },
+      1: { cellWidth: contentWidth * 0.23, halign: 'center' },
+      2: { cellWidth: contentWidth * 0.27, halign: 'right', fontStyle: 'bold' },
+    },
+    didParseCell(hookData) {
+      if (hookData.section === 'head') {
+        if (hookData.column.index === 1) {
+          hookData.cell.styles.halign = 'center'
+        } else if (hookData.column.index === 2) {
+          hookData.cell.styles.halign = 'right'
+        } else {
+          hookData.cell.styles.halign = 'left'
+        }
+      }
     },
   })
 

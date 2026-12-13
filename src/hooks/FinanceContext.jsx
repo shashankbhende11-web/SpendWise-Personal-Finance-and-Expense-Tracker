@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { budgetService } from '../services/budgetService'
+import { budgetService, triggerBudgetAlertCheck } from '../services/budgetService'
 import { formatMonthLabel, getMonthKey } from '../services/formatters'
 import { CATEGORY_COLOR_MAP } from '../services/mockData'
 import { storageService } from '../services/storageService'
@@ -145,14 +145,27 @@ export function FinanceProvider({ children }) {
     setEditingTransaction(null)
   }
 
+  const runBudgetAlertCheck = (monthKey) => {
+    if (!user?.id || !monthKey) return
+    triggerBudgetAlertCheck(monthKey).catch((err) => {
+      console.warn('Budget alert check failed:', err?.message || 'Unknown error')
+    })
+  }
+
   const addTransaction = async (tx) => {
     await transactionService.createTransaction(tx, user?.id)
     await refreshTransactions()
+    if (tx.type === 'expense') {
+      runBudgetAlertCheck(getMonthKey(tx.date || tx.transaction_date))
+    }
   }
 
   const editTransaction = async (id, tx) => {
     await transactionService.updateTransaction(id, tx, user?.id)
     await refreshTransactions()
+    if (tx.type === 'expense') {
+      runBudgetAlertCheck(getMonthKey(tx.date || tx.transaction_date))
+    }
   }
 
   const deleteTransaction = async (id) => {
@@ -171,11 +184,13 @@ export function FinanceProvider({ children }) {
       user?.id
     )
     await refreshBudgets()
+    runBudgetAlertCheck(activeMonthKey)
   }
 
   const updateBudget = async (id, { category, limit }) => {
     await budgetService.updateBudget(id, { category, limit }, user?.id)
     await refreshBudgets()
+    runBudgetAlertCheck(activeMonthKey)
   }
 
   const deleteBudget = async (id) => {

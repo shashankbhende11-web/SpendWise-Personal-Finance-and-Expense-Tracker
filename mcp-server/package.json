@@ -1,0 +1,17 @@
+{
+  "name": "spendwise-mcp-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only MCP server for SpendWise personal finance data via Supabase RLS",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "@supabase/supabase-js": "^2.49.1",
+    "cors": "^2.8.6",
+    "dotenv": "^16.4.7",
+    "zod": "^4.6.7"
+  }
+}

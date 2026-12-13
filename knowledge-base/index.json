@@ -1,0 +1,42 @@
+{
+  "name": "SpendWise Finance Knowledge Base",
+  "version": "1.0.0",
+  "topics": [
+    {
+      "id": "personal-budgeting",
+      "title": "Personal Budgeting",
+      "file": "topics/01-personal-budgeting.md",
+      "tags": ["budget", "50-30-20", "monthly-limit", "needs-vs-wants", "overspending"]
+    },
+    {
+      "id": "expense-tracking",
+      "title": "Expense Tracking",
+      "file": "topics/02-expense-tracking.md",
+      "tags": ["expenses", "categories", "fixed-vs-variable", "cashflow", "habits"]
+    },
+    {
+      "id": "savings-planning",
+      "title": "Savings Planning",
+      "file": "topics/03-savings-planning.md",
+      "tags": ["savings-rate", "goals", "pay-yourself-first", "sinking-funds"]
+    },
+    {
+      "id": "emergency-funds",
+      "title": "Emergency Funds",
+      "file": "topics/04-emergency-funds.md",
+      "tags": ["emergency-fund", "liquidity", "safety-net", "3-to-6-months"]
+    },
+    {
+      "id": "debt-management",
+      "title": "Debt Management",
+      "file": "topics/05-debt-management.md",
+      "tags": ["debt", "avalanche", "snowball", "interest-rate", "credit-cards"]
+    },
+    {
+      "id": "monthly-financial-reports",
+      "title": "Monthly Financial Reports",
+      "file": "topics/06-monthly-financial-reports.md",
+      "tags": ["reports", "net-cashflow", "income-vs-expenses", "category-share", "review"]
+    }
+  ]
+}

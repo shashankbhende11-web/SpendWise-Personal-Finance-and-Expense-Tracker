@@ -13,6 +13,23 @@ export function AuthProvider({ children }) {
 
   const syncUserProfile = useCallback(async (nextSession) => {
     setSession(nextSession)
+    try {
+      const response = await fetch('http://127.0.0.1:8787/session', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          access_token: nextSession?.access_token ?? null,
+        }),
+      })
+
+      if (!response.ok) {
+        throw new Error(`Local MCP session sync failed: ${response.status}`)
+      }
+    } catch (error) {
+      console.warn('Local MCP session sync unavailable:', error.message)
+    }
     if (!nextSession?.user) {
       setUser(null)
       setLoading(false)
